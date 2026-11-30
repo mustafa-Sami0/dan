@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>سجل المدرس الإلكتروني - إصدار 3.0.2</title>
+    <title>سجل المدرس الإلكتروني - إصدار 3.0.3</title>
     <!-- ===== إعدادات التطبيق (PWA) ===== -->
-    <meta name="theme-color" content="#1e3a8a">
+    <meta name="theme-color" content="#07152f">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -551,8 +551,77 @@
         @media (prefers-reduced-motion:reduce){.ub,.ub-inner,.ub-inner::after,.ub-ico svg{animation:none!important;transition:none!important}}
         @media print{.ub{display:none!important}}
     </style>
+
+<style id="appSplashStyles">
+  #appSplash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#152b59 0%,#08152f 52%,#020713 100%);opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}
+  #appSplash.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+  #appSplash .sp-aura{position:absolute;width:min(78vw,430px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#087fce35 0%,#5424a52b 38%,transparent 70%);filter:blur(15px);animation:spAura 3.8s ease-in-out infinite}
+  #appSplash .sp-stage{position:relative;width:min(68vw,270px);aspect-ratio:1;display:grid;place-items:center}
+  #appSplash .sp-icon{width:100%;height:100%;object-fit:contain;position:relative;z-index:3;opacity:0;transform:scale(.76) rotate(-5deg);filter:drop-shadow(0 12px 28px #020817aa);animation:spReveal 2.65s cubic-bezier(.18,.78,.22,1) .22s forwards}
+  #appSplash .sp-ring{position:absolute;inset:-9%;border-radius:30%;border:2px solid transparent;background:linear-gradient(120deg,#ff45cb,#8050ff,#05dfff) border-box;-webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transform:scale(.7) rotate(-18deg);animation:spRing 2.7s ease-out .2s forwards;filter:drop-shadow(0 0 9px #1acfff)}
+  #appSplash .sp-pencil{position:absolute;z-index:4;width:76%;height:76%;left:12%;top:12%;opacity:0;transform:translate(-38%,38%) rotate(-43deg) scale(.72);filter:drop-shadow(0 0 12px #18cfff);animation:spPencil 1.8s cubic-bezier(.2,.8,.2,1) .18s forwards}
+  #appSplash .sp-sweep{position:absolute;z-index:5;inset:0;border-radius:28%;background:linear-gradient(115deg,transparent 30%,#ffffffa8 48%,#35d8ff55 54%,transparent 70%);transform:translateX(-150%) skewX(-18deg);animation:spSweep 1.05s ease-out 1.75s forwards;mix-blend-mode:screen;pointer-events:none}
+  #appSplash .sp-floor{position:absolute;bottom:-13%;width:76%;height:13%;border-radius:50%;background:linear-gradient(90deg,#ff38c9,#8155ff,#04dfff);filter:blur(25px);opacity:0;animation:spFloor 2.8s ease-out .35s forwards}
+  #appSplash .sp-particle{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px #27cfff;opacity:0;animation:spParticle 2.4s ease-out .4s infinite}
+  #appSplash .sp-particle:nth-child(2){left:4%;top:23%;animation-delay:.65s}
+  #appSplash .sp-particle:nth-child(3){right:5%;top:30%;animation-delay:1s}
+  #appSplash .sp-particle:nth-child(4){left:13%;bottom:20%;animation-delay:1.3s}
+  #appSplash .sp-particle:nth-child(5){right:12%;bottom:17%;animation-delay:.85s}
+  @keyframes spReveal{0%{opacity:0;transform:scale(.76) rotate(-5deg);filter:brightness(2.2) blur(8px)}65%{opacity:1;transform:scale(1.045) rotate(1deg);filter:brightness(1.35) blur(0)}100%{opacity:1;transform:scale(1) rotate(0);filter:brightness(1) blur(0)}}
+  @keyframes spRing{0%{opacity:0;transform:scale(.7) rotate(-18deg)}45%{opacity:1;transform:scale(1.08) rotate(5deg)}100%{opacity:.55;transform:scale(1) rotate(0)}}
+  @keyframes spPencil{0%{opacity:0;transform:translate(-38%,38%) rotate(-43deg) scale(.72)}24%{opacity:1}75%{opacity:1;transform:translate(0,0) rotate(-43deg) scale(1)}100%{opacity:0;transform:translate(9%,-9%) rotate(-43deg) scale(.88)}}
+  @keyframes spSweep{0%{transform:translateX(-150%) skewX(-18deg);opacity:0}20%{opacity:1}100%{transform:translateX(150%) skewX(-18deg);opacity:0}}
+  @keyframes spFloor{0%,25%{opacity:0;transform:scaleX(.3)}65%,100%{opacity:.48;transform:scaleX(1)}}
+  @keyframes spAura{0%,100%{transform:scale(.85);opacity:.55}50%{transform:scale(1.18);opacity:1}}
+  @keyframes spParticle{0%,100%{opacity:0;transform:translateY(10px) scale(.4)}45%{opacity:.95;transform:translateY(-8px) scale(1.3)}}
+  @media(max-width:480px){#appSplash .sp-stage{width:min(70vw,245px)}}
+  @media(prefers-reduced-motion:reduce){#appSplash *{animation:none!important}#appSplash .sp-icon{opacity:1;transform:none}}
+</style>
+
 </head>
 <body class="pb-12">
+
+    <div id="appSplash" role="status" aria-label="سجل المدرس الإلكتروني">
+      <div class="sp-aura"></div>
+      <div class="sp-stage">
+        <div class="sp-ring"></div>
+        <img class="sp-icon" src="icons/icon-512.png" alt="">
+        <svg class="sp-pencil" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><linearGradient id="spPenBody" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8af5ff"/><stop offset=".42" stop-color="#079de7"/><stop offset="1" stop-color="#2636b5"/></linearGradient><linearGradient id="spPenMetal"><stop stop-color="#fff"/><stop offset=".5" stop-color="#9ebbd4"/><stop offset="1" stop-color="#f6c5ed"/></linearGradient></defs>
+          <g transform="translate(100 100) rotate(45)">
+            <rect x="-10" y="-78" width="20" height="130" rx="7" fill="url(#spPenBody)" stroke="#b5f8ff" stroke-width="2"/>
+            <path d="M-7 -67H-3V38H-7Z" fill="#fff" opacity=".48"/>
+            <path d="M-10 52L0 82L10 52Z" fill="#e9bd89"/><path d="M-3 74L0 83L3 74Z" fill="#07152f"/>
+            <rect x="-10" y="-94" width="20" height="18" rx="5" fill="#f05dc6"/>
+            <path d="M-10 -88H10M-10 -82H10" stroke="url(#spPenMetal)" stroke-width="3"/>
+          </g>
+        </svg>
+        <div class="sp-sweep"></div>
+        <i class="sp-particle" style="left:20%;top:12%"></i>
+        <i class="sp-particle"></i><i class="sp-particle"></i><i class="sp-particle"></i><i class="sp-particle"></i>
+        <div class="sp-floor"></div>
+      </div>
+    </div>
+
+
+
+    <script>
+    (function(){
+      var started=Date.now(), finished=false;
+      window.__hideAppSplash=function(){
+        if(finished)return; finished=true;
+        var wait=Math.max(0,1850-(Date.now()-started));
+        setTimeout(function(){
+          var splash=document.getElementById('appSplash');
+          if(!splash)return;
+          splash.classList.add('is-leaving');
+          setTimeout(function(){if(splash.parentNode)splash.parentNode.removeChild(splash);},720);
+        },wait);
+      };
+      // احتياط في حال تعذر إكمال أحد أجزاء بدء التشغيل.
+      window.addEventListener('load',function(){setTimeout(function(){window.__hideAppSplash();},9000);},{once:true});
+    })();
+    </script>
 
     <!-- شريط إشعار التحديث (نيون) -->
     <div id="updateBar" class="ub no-print" role="status" aria-live="polite" hidden>
@@ -582,19 +651,7 @@
         <header class="no-print bg-gradient-to-l from-blue-900 via-blue-800 to-indigo-900 text-white rounded-3xl p-4 sm:p-5 shadow-lg mb-3.5 relative overflow-hidden">
             <div class="relative z-10 flex flex-col items-center text-center">
                 <div class="flex items-center gap-2 mb-1">
-                    <svg width="48" height="48" viewBox="0 0 100 100" aria-hidden="true" class="shrink-0 drop-shadow-lg"><defs><linearGradient id="lgBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e293b"/><stop offset="1" stop-color="#020617"/></linearGradient><linearGradient id="lgGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fcd34d"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>
-<rect x="1" y="1" width="98" height="98" rx="24" fill="url(#lgBg)"/>
-<rect x="4" y="4" width="92" height="92" rx="21" fill="none" stroke="url(#lgGold)" stroke-width="2"/>
-<ellipse cx="50" cy="77" rx="31" ry="3.2" fill="#000" fill-opacity=".22"/>
-<path d="M50 30C42 25.5 30 24.5 19 28V70C30 66.5 42 67.5 50 72Z" fill="#fff"/>
-<path d="M50 30C58 25.5 70 24.5 81 28V70C70 66.5 58 67.5 50 72Z" fill="#e8eef7"/>
-<path d="M50 30V72" stroke="#b6c3d9" stroke-width="1.4"/>
-<path d="M26.5 59 35 35.5 43.5 59" fill="none" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M29.8 51.5H40.2" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round"/>
-<path d="M57.5 37.5H72M57.5 44.5H72M57.5 51.5H66" stroke="#b6c3d9" stroke-width="3" stroke-linecap="round"/>
-<circle cx="70" cy="63" r="9.5" fill="url(#lgGold)"/>
-<circle cx="70" cy="63" r="9.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/>
-<path d="M65.2 63 68.7 66.5 75 59.4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <img src="icons/icon-192.png" width="48" height="48" alt="" aria-hidden="true" class="shrink-0 rounded-xl drop-shadow-lg">
                     <h1 class="text-xl sm:text-3xl font-black tracking-tight">سجل المدرس الإلكتروني</h1>
                 </div>
                 
@@ -1263,7 +1320,7 @@
                 </button>
                 <div class="mt-3 pt-3 border-t border-slate-200 text-center space-y-0.5">
                     <p class="text-[12px] font-extrabold text-slate-700">سجل المدرس الإلكتروني</p>
-                    <p class="text-[11px] font-bold text-slate-500">الإصدار 3.0.2</p>
+                    <p class="text-[11px] font-bold text-slate-500">الإصدار 3.0.3</p>
                     <p class="text-[11px] font-semibold text-slate-500">جميع الحقوق محفوظة © 2026</p>
                     <p class="text-[11px] font-semibold text-slate-500">المطوّر: <span class="font-extrabold text-blue-800">مصطفى سامي</span></p>
                 </div>
@@ -2976,7 +3033,7 @@
 
         // النسخ الاحتياطي JSON
         async function buildBackupText() {
-            appState.schemaVersion = SCHEMA_VERSION; appState.appVersion = '3.0.2';
+            appState.schemaVersion = SCHEMA_VERSION; appState.appVersion = '3.0.3';
             const text = JSON.stringify(appState, null, 2);
             const pass = prompt('اختياري: اكتب كلمة سر لتشفير النسخة (فيها بيانات طلاب).\nاتركها فارغة لنسخة غير مشفرة.\nتحذير: إن نسيت الكلمة لا يمكن استرجاع النسخة.');
             if (pass === null) return null;
@@ -4130,12 +4187,13 @@
                 openModal('teacherModal');
                 setTimeout(() => showToast('أهلاً بك! أدخل بياناتك أولاً ثم أسماء الطلاب'), 300);
             }
+            if (window.__hideAppSplash) window.__hideAppSplash();
         });
     </script>
     <script>
         // تسجيل Service Worker + إشعار التحديث (شريط علوي): يظهر الإصدار الجديد، وعند الضغط يتحدث التطبيق ثم يؤكد
         (function () {
-            const APP_VERSION = '3.0.2';
+            const APP_VERSION = '3.0.3';
             const UPD_KEY = 'teacher_app_updated_to';
             const $ = id => document.getElementById(id);
             const ICON_UPD = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12A9 9 0 0 1 18.5 5.8L21 8"/><path d="M21 3v5h-5"/><path d="M3 21v-5h5"/></svg>';

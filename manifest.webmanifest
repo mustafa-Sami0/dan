@@ -1,5 +1,5 @@
 {
-  "version": "3.0.2",
+  "version": "3.0.3",
   "name": "سجل المدرس الإلكتروني",
   "short_name": "سجل المدرس",
   "description": "سجل درجات إلكتروني للمدرس: الدرجات، المعدلات، نسب النجاح، الملاحظات، والنسخ الاحتياطي",
@@ -9,8 +9,8 @@
   "orientation": "portrait",
   "lang": "ar",
   "dir": "rtl",
-  "background_color": "#f1f5f9",
-  "theme_color": "#1e3a8a",
+  "background_color": "#07152f",
+  "theme_color": "#07152f",
   "icons": [
     {
       "src": "icons/icon-192.png",

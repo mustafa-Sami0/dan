@@ -1,7 +1,7 @@
-// Service Worker — سجل المدرس الإلكتروني (3.0.2)
-const VERSION = '3.0.2';
-const CACHE = 'teacher-register-v29-firebase-' + VERSION;
-const CORE = ['./', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+// Service Worker — سجل المدرس الإلكتروني (3.0.3)
+const VERSION = '3.0.3';
+const CACHE = 'teacher-register-v30-firebase-' + VERSION;
+const CORE = ['./', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-192.png', './icons/icon-maskable-512.png'];
 
 // لا نرجّع استجابة محوّلة (redirect) لطلب تنقّل: المتصفح يرفضها ويعطي ERR_FAILED
 async function clean(res) {
